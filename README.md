@@ -22,7 +22,7 @@ A DR estimator stays consistent if **either** the propensity (missingness) model
 
 **Main finding:** all three estimators are about equally good when both models are correct. When one or both models are misspecified, NAIPW is clearly more stable and efficient. In scenarios 3′ and 4′, AIPW and TMLE are pushed off by extreme inverse-probability weights, while NAIPW is not.
 
-The full write-up is in [Notebooks/Paper.ipynb](Notebooks/Paper.ipynb), with a rendered copy in [Notebooks/Paper.html](Notebooks/Paper.html).
+The full write-up is in [Notebooks/Paper.ipynb](Notebooks/Paper.ipynb), with a rendered copy in [Notebooks/Paper.html](Notebooks/Paper.html). The PDF paper is in [Notebooks/Paper.pdf](Notebooks/Paper.pdf).
 
 ## Repository structure
 
