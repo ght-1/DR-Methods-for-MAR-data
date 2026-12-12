@@ -1,0 +1,287 @@
+/* =========================================================
+   styles.css — custom look for Paper.html
+   Layered on top of the Quarto themes set in Paper.ipynb
+   (light: litera, dark: darkly). Colours use variables so
+   both modes stay readable.
+   ========================================================= */
+
+/* ---------- Palette ---------- */
+:root {
+  --paper-accent: #1f4e79;          /* headings, links, rules */
+  --paper-accent-soft: #e8eef5;     /* callout / abstract background */
+  --paper-muted: #5c6670;           /* captions, metadata */
+  --paper-border: #d5dbe1;
+}
+
+body.quarto-dark {
+  --paper-accent: #8db8e3;
+  --paper-accent-soft: #1e2a36;
+  --paper-muted: #a3adb8;
+  --paper-border: #3a4652;
+}
+
+/* ---------- Body text ---------- */
+main.content {
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+main.content p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- Title block ---------- */
+#title-block-header .title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--paper-accent);
+  margin-bottom: 0.5rem;
+}
+
+#title-block-header .quarto-title-meta-heading {
+  color: var(--paper-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+/* ---------- Headings ---------- */
+main.content h2,
+main.content h3,
+main.content h4 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--paper-accent);
+  font-weight: 600;
+}
+
+main.content h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--paper-border);
+}
+
+main.content h3 {
+  margin-top: 1.8rem;
+}
+
+.header-section-number {
+  color: var(--paper-muted);
+  margin-right: 0.4em;
+}
+
+/* ---------- Links ---------- */
+main.content a {
+  color: var(--paper-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Summary paragraph ("**Summary:** ...") ---------- */
+main.content > p:first-of-type {
+  background: var(--paper-accent-soft);
+  border-left: 4px solid var(--paper-accent);
+  padding: 0.9rem 1.2rem;
+  border-radius: 4px;
+  text-align: left;
+}
+
+/* ---------- References: hanging indent ----------
+   First line of each entry starts at the margin; continuation lines
+   are indented. Covers the hand-written list under "## References"
+   and, if you later switch to a .bib file, Quarto's generated list. */
+section#references > p,
+#refs .csl-entry {
+  padding-left: 2.5em;
+  text-indent: -2.5em;
+  text-align: left;          /* no justification: avoids stretched gaps */
+  hyphens: manual;
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Math ---------- */
+/* No scrollbars on equations: let them render at full size.
+   The text column is widened in Paper.ipynb (format > html > grid)
+   so the widest equation still fits. */
+.math.display,
+mjx-container[display="true"] {
+  display: block;
+  overflow: visible !important;
+  max-width: none;
+  margin: 1.2rem 0;
+}
+
+/* ---------- Lists ---------- */
+main.content ol li,
+main.content ul li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Figures ---------- */
+figure,
+.quarto-figure {
+  margin: 1.8rem 0;
+}
+
+figcaption,
+.figure-caption {
+  color: var(--paper-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ---------- Tables (APA style) ----------
+   Horizontal rules only:
+     - top of the table
+     - below every header row (full rule under the last header row,
+       partial rules under spanning column headers in rows above it)
+     - below body subheader rows (a cell spanning several columns,
+       or a row with class="subheader")
+     - bottom of the table
+   No vertical lines and no rules between ordinary body rows.
+   ------------------------------------------------------------ */
+main.content table {
+  --apa-rule: 1px solid var(--bs-body-color, currentColor);
+  width: auto;
+  min-width: 60%;
+  margin: 1.8rem auto;
+  border-collapse: collapse;
+  border: none !important;
+  border-top: var(--apa-rule) !important;
+  border-bottom: var(--apa-rule) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;   /* digits line up in columns */
+  background: transparent;
+}
+
+/* Wipe Bootstrap/Quarto default borders, stripes and hover shading */
+main.content table > :not(caption),
+main.content table > :not(caption) > tr,
+main.content table > :not(caption) > tr > th,
+main.content table > :not(caption) > tr > td {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  --bs-table-accent-bg: transparent;
+}
+
+/* Cell spacing */
+main.content table th,
+main.content table td {
+  padding: 0.35rem 0.9rem;
+  vertical-align: bottom;
+}
+
+/* Header: column headings centred and in regular weight, as in APA tables */
+main.content table thead th {
+  font-weight: normal;
+  text-align: center !important;
+}
+
+/* The first column holds row labels (the stub), so keep it left-aligned */
+main.content table thead th:first-child,
+main.content table tbody td:first-child,
+main.content table tbody th:first-child {
+  text-align: left !important;
+}
+
+/* Full rule below the last header row */
+main.content table thead tr:last-child > th {
+  border-bottom: var(--apa-rule) !important;
+}
+
+/* Spanning column headers in the rows above it get a rule only
+   under the columns they span. It is drawn slightly shorter than
+   the cell, so neighbouring spanners show a small gap between rules. */
+main.content table thead tr:not(:last-child) > th[colspan] {
+  background-image: linear-gradient(var(--bs-body-color, currentColor),
+                                    var(--bs-body-color, currentColor)) !important;
+  background-size: calc(100% - 0.8rem) 1px !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Body subheaders: <tr class="subheader"> or a cell spanning columns */
+main.content table tbody tr.subheader > *,
+main.content table tbody > tr > [colspan] {
+  font-style: italic;
+  text-align: left !important;
+  border-bottom: var(--apa-rule) !important;
+  padding-top: 0.6rem;
+}
+
+/* Some space after a subheader block, before the next one */
+main.content table tbody tr.subheader:not(:first-child) > *,
+main.content table tbody > tr:not(:first-child) > [colspan] {
+  padding-top: 1rem;
+}
+
+/* ---------- Centred table variant ----------
+   Wrap a Markdown table in  ::: {.table-centered}  ...  :::
+   - shrinks it to fit its content (Pandoc gives long Markdown tables
+     fixed % column widths, which stretch them to full width)
+   - centres every cell horizontally and vertically, stub column included */
+main.content .table-centered table {
+  width: auto !important;
+  min-width: 0;
+  table-layout: auto;
+}
+
+main.content .table-centered table col {
+  width: auto !important;
+}
+
+main.content .table-centered table th,
+main.content .table-centered table td,
+main.content .table-centered table thead th:first-child,
+main.content .table-centered table tbody td:first-child,
+main.content .table-centered table tbody th:first-child {
+  text-align: center !important;
+  vertical-align: middle;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+/* Tables carry no number, title or note, so hide empty captions */
+main.content table caption:empty {
+  display: none;
+}
+
+/* ---------- Code ---------- */
+div.sourceCode,
+pre {
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+details.code-fold summary {
+  color: var(--paper-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Table of contents ---------- */
+#TOC .nav-link,
+#quarto-margin-sidebar .nav-link {
+  font-size: 0.85rem;
+}
+
+#TOC .nav-link.active {
+  color: var(--paper-accent);
+  font-weight: 600;
+}
+
+/* ---------- Print / PDF from browser ---------- */
+@media print {
+  #quarto-sidebar,
+  #quarto-margin-sidebar,
+  .quarto-color-scheme-toggle,
+  details.code-fold {
+    display: none !important;
+  }
+  main.content {
+    font-size: 11pt;
+  }
+}
